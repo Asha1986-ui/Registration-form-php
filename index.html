@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Application Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Online Application Form</h1>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <span class="progress-text" id="progressText">0% Complete</span>
+        </div>
+
+        <form id="applicationForm" class="application-form" action="submit.php" method="POST" enctype="multipart/form-data">
+            <div class="form-section">
+                <h2>Personal Information</h2>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="required">*</span></label>
+                    <input type="text" id="fullName" name="fullName" required>
+                    <span class="error-message" id="fullNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required maxlength="10">
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="Male" required>
+                            <span class="radio-custom"></span>
+                            Male
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="Female" required>
+                            <span class="radio-custom"></span>
+                            Female
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="Other" required>
+                            <span class="radio-custom"></span>
+                            Other
+                        </label>
+                    </div>
+                    <span class="error-message" id="genderError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth <span class="required">*</span></label>
+                    <input type="date" id="dob" name="dob" required>
+                    <span class="error-message" id="dobError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address <span class="required">*</span></label>
+                    <textarea id="address" name="address" rows="4" required></textarea>
+                    <span class="error-message" id="addressError"></span>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Academic Information</h2>
+                
+                <div class="form-group">
+                    <label for="course">Course Selection <span class="required">*</span></label>
+                    <select id="course" name="course" required>
+                        <option value="">Select Course</option>
+                        <option value="B.E. CSE">B.E. CSE</option>
+                        <option value="BCA">BCA</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="MCA">MCA</option>
+                    </select>
+                    <span class="error-message" id="courseError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Skills <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills[]" value="Java">
+                            <span class="checkbox-custom"></span>
+                            Java
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills[]" value="Python">
+                            <span class="checkbox-custom"></span>
+                            Python
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills[]" value="HTML/CSS">
+                            <span class="checkbox-custom"></span>
+                            HTML/CSS
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills[]" value="JavaScript">
+                            <span class="checkbox-custom"></span>
+                            JavaScript
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills[]" value="Django">
+                            <span class="checkbox-custom"></span>
+                            Django
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills[]" value="MySQL">
+                            <span class="checkbox-custom"></span>
+                            MySQL
+                        </label>
+                    </div>
+                    <span class="error-message" id="skillsError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="resume">Upload Resume <span class="required">*</span></label>
+                    <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                    <span class="error-message" id="resumeError"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-submit">Submit Application</button>
+                <button type="reset" class="btn btn-reset">Reset Form</button>
+            </div>
+        </form>
+
+        <footer>
+            <p>&copy; 2025 Asha M – All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h3>Form submitted successfully!</h3>
+            <p>Redirecting...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
